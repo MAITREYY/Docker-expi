@@ -1,54 +1,59 @@
 # Developer Setup Guide
 
-This guide provides step-by-step instructions on how to set up and run the "Dockerized Python To-Do List App" locally on your machine.
+This guide provides instructions on how to set up and run the Dockerized Python To-Do List App locally.
 
-## Prerequisites
-Before you begin, ensure you have the following installed on your system:
-1.  **Docker Desktop:** Download and install from [docker.com](https://www.docker.com/products/docker-desktop/). Ensure the Docker engine is running.
-2.  **Git:** Installed for cloning the repository (if applicable).
+## 1. Prerequisites Installation
 
-## Setup Steps
+### Docker Desktop
+You must have Docker installed to run this containerized application.
+1. Download Docker Desktop from: https://www.docker.com/products/docker-desktop/
+2. Run the installer and follow the operating system prompts.
+3. Once installed, launch Docker Desktop and ensure the engine is running (the Docker icon should be visible in your system tray).
 
-### 1. Clone the Repository
-If the project is hosted on Git, clone it to your local machine:
+### Git
+You need Git to clone the repository.
+1. Download Git from: https://git-scm.com/downloads
+2. Run the installer and follow the default prompts.
+
+## 2. Project Setup
+
+Open your terminal or command prompt and follow these steps:
+
+### Clone the Repository
 ```bash
-git clone <repository_url>
+git clone https://github.com/MAITREYY/Docker-expi.git
 ```
-*(If you already have the folder downloaded, you can skip this step).*
 
-### 2. Navigate into the Project Folder
-Open your terminal or command prompt and change your directory to the project's root folder:
+### Navigate into the Project Folder
 ```bash
 cd Docker-expi
 ```
 
-### 3. Build and Run the Container
+### Build and Run the Container
 Use Docker Compose to build the image and start the container as a service:
 ```bash
 docker-compose up --build
 ```
-*Note: The `--build` flag ensures that Docker rebuilds the image if any changes were made to the `Dockerfile` or `requirements.txt`.*
+Note: The `--build` flag ensures that Docker rebuilds the image if any changes were made to the `Dockerfile` or `requirements.txt`.
 
-### 4. Access the Application
+### Access the Application
 Once the terminal shows that the Flask server is running, open your web browser and navigate to:
-[http://localhost:5000](http://localhost:5000)
+http://localhost:5000
 
----
+## 3. Managing the Application
 
-## Additional Commands
-
-### How to Stop Containers
+### Stop the Application
 To stop the running application, go to the terminal where `docker-compose up` is running and press:
 `CTRL + C`
 
-Alternatively, you can open a new terminal in the same directory and run:
+Alternatively, you can open a new terminal in the `Docker-expi` directory and run:
 ```bash
 docker-compose down
 ```
-This stops and removes the containers.
+This stops and removes the active containers.
 
-### How to Rebuild Containers
-If you make changes to the source code (like `app.py`, HTML, or CSS), Docker Compose's volume mapping might pick it up automatically. However, if you add new Python packages or change the Dockerfile, you must rebuild:
+### Rebuild the Application
+If you add new Python packages to `requirements.txt` or modify the `Dockerfile`, you must rebuild the image:
 ```bash
 docker-compose up --build
 ```
