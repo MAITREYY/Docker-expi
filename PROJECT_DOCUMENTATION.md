@@ -26,6 +26,13 @@ Specific benefits for this project include:
 *   **No Local Dependencies:** A developer testing this codebase does not need to install Python, Flask, or SQLite on their host machine. They only need Docker.
 *   **Isolated Database:** The SQLite database is created within the container context, keeping the host machine's file system clean.
 
+## Why *Not* Use Docker (Trade-offs)?
+While Docker provides excellent consistency, it introduces certain trade-offs, especially for a project of this small scale:
+*   **Overhead & Resource Usage:** Running a basic locally-hosted Flask app directly via Python consumes minimal RAM. Running it inside a Docker container requires the Docker daemon and a virtualized Linux kernel (on Windows/Mac), which consumes significantly more memory and CPU for a simple task.
+*   **Added Complexity:** For a beginner, learning to write a `Dockerfile` and `docker-compose.yml`, managing port forwarding, and dealing with Docker networking is a much steeper learning curve than simply typing `pip install flask` and running a script.
+*   **Slow Development Loop:** Without setting up volume mapping correctly, every small change to the Python code would theoretically require rebuilding the entire container image, slowing down the development process compared to running Flask natively in debug mode. 
+*   **Database Persistence Issues:** Because containers are ephemeral (temporary), if the database file is inside the container without a mounted volume, all tasks added to the To-Do list will be permanently wiped out the moment the container restarts or shuts down.
+
 ## Docker Implementation Details
 *   **Dockerfile:** Defines the base operating system (Python 3.11 slim), installs required dependencies from `requirements.txt`, copies the source code, and sets the startup command.
 *   **Docker Compose:** Orchestrates the container. It maps the host machine's port 5000 to the container's port 5000, allowing local browser access, and manages volume binding for local development.
